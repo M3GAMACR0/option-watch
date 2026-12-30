@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دیده‌بان اختیار معامله</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101722;
+  color:#e8edf5;
+  font-family:Tahoma,Arial,sans-serif;
+}
+header{
+  padding:22px 18px;
+  background:#192536;
+  border-bottom:1px solid #34445a;
+}
+h1{font-size:21px;margin:0 0 8px}
+.sub{font-size:12px;color:#aab8ca}
+main{padding:18px}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+input,button{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #40516a;
+  font-size:13px;
+}
+input{
+  background:#1b293a;
+  color:white;
+  flex:1;
+  min-width:170px;
+}
+button{
+  background:#167bce;
+  color:white;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:disabled{opacity:.6}
+.status{
+  color:#aab8ca;
+  font-size:12px;
+  margin:12px 0;
+}
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid #34445a;
+  border-radius:10px;
+}
+table{
+  border-collapse:collapse;
+  min-width:1250px;
+  width:100%;
+  font-size:12px;
+  text-align:center;
+}
+th{
+  background:#23344a;
+  color:#dce9f8;
+  padding:13px 10px;
+  white-space:nowrap;
+}
+td{
+  padding:13px 10px;
+  border-top:1px solid #2b394b;
+  white-space:nowrap;
+}
+.empty{
+  color:#aab8ca;
+  padding:35px;
+}
+footer{
+  padding:20px;
+  color:#8191a6;
+  font-size:11px;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>دیده‌بان اختصاصی اختیار معامله</h1>
+  <div class="sub">داده‌های بازار اختیار معامله بورس تهران</div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input id="search" placeholder="جست‌وجوی نماد اختیار..." />
+    <button id="refresh">↻ به‌روزرسانی اطلاعات</button>
+  </div>
+
+  <div class="status" id="status">
+    هنوز اطلاعاتی از بازار دریافت نشده است.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>نماد اختیار</th>
+          <th>روز مانده</th>
+          <th>قیمت اعمال</th>
+          <th>آخرین قیمت پایه</th>
+          <th>قیمت پایانی پایه</th>
+          <th>کمترین قیمت اختیار</th>
+          <th>آخرین قیمت اختیار</th>
+          <th>اختلاف آخرین پایه با اعمال</th>
+          <th>درصد اختلاف</th>
+          <th>اختلاف پایانی پایه با اعمال</th>
+          <th>درصد اختلاف</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr>
+          <td colspan="11" class="empty">
+            منتظر اتصال به اطلاعات واقعی TSETMC
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  نسخه اولیه دیده‌بان اختیار معامله
+</footer>
+
+<script>
+const statusBox = document.getElementById("status");
+const refreshButton = document.getElementById("refresh");
+
+refreshButton.addEventListener("click", () => {
+  statusBox.textContent =
+    "اتصال به API هنوز راه‌اندازی نشده است. مرحله اتصال داده واقعی در حال آماده‌سازی است.";
+});
+
+document.getElementById("search").addEventListener("input", function(){
+  const term = this.value.trim();
+  const rows = document.querySelectorAll("#rows tr");
+  rows.forEach(row => {
+    row.style.display =
+      row.textContent.includes(term) ? "" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
