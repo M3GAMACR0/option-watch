@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایش اتصال TSETMC</title>
+<body style="font-family: sans-serif; padding: 20px">
+<h3>آزمایش اتصال مستقیم به TSETMC</h3>
+<button onclick="test()">شروع آزمایش</button>
+<pre id="result" style="white-space:pre-wrap; direction:ltr"></pre>
+
+<script>
+async function test() {
+  const out = document.getElementById("result");
+  out.textContent = "در حال دریافت اطلاعات...";
+  try {
+    const r = await fetch(
+      "https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/1"
+    );
+    const data = await r.json();
+    out.textContent =
+      "موفقیت آمیز بود!\nHTTP: " + r.status +
+      "\nتعداد کاراکترها: " + JSON.stringify(data).length +
+      "\n\nنمونه اطلاعات:\n" +
+      JSON.stringify(data).slice(0, 1200);
+  } catch(e) {
+    out.textContent = "خطا در دریافت:\n" + e.message;
+  }
+}
+</script>
+</body>
+</html>
