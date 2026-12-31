@@ -1,339 +1,40 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دیده‌بان اختیار معامله</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827"><title>دیده‌بان اختیار معامله</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 14px;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f3f5f8;
-  color: #202938;
-}
-
-h2 {
-  text-align: center;
-  margin: 12px 0 20px;
-}
-
-.controls {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-button, input {
-  padding: 11px;
-  border: 1px solid #ccd3dd;
-  border-radius: 7px;
-  font-size: 14px;
-}
-
-button {
-  background: #1769aa;
-  color: white;
-  border: 0;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-input {
-  flex: 1;
-  min-width: 150px;
-  background: white;
-}
-
-.info {
-  font-size: 13px;
-  color: #526174;
-  margin: 10px 0;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  background: white;
-  border-radius: 9px;
-  border: 1px solid #dce1e8;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 1050px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-th, td {
-  padding: 11px 9px;
-  border-bottom: 1px solid #e8ebef;
-  text-align: center;
-}
-
-th {
-  background: #e8eef5;
-  position: sticky;
-  top: 0;
-}
-
-tr:hover {
-  background: #f5f9ff;
-}
-
-.symbol {
-  font-weight: bold;
-  color: #145b99;
-}
-
-.positive {
-  color: #14834b;
-  direction: ltr;
-}
-
-.negative {
-  color: #d33b3b;
-  direction: ltr;
-}
-
-.status {
-  margin: 12px 0;
-  font-size: 13px;
-}
-
-</style>
-</head>
-
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#34445b;--txt:#e8eef7;--muted:#9eacc0;--green:#173d32;--orange:#49301c;--blue:#163d65;--pink:#51263f;--purple:#3c2c60;--yellow:#4b421b;--accent:#2b82d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;font-size:13px}.top{position:sticky;top:0;z-index:20;background:#101827;padding:10px;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #0006}.brand{font-size:17px;font-weight:bold;margin:0 0 9px}.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button{border:1px solid #52647c;border-radius:7px;padding:9px 13px;background:#20324c;color:white;font-weight:bold;font-size:13px}button.primary{background:#1768aa;border-color:#2786ce}button:disabled{opacity:.5}.status{margin-right:auto;color:var(--muted);font-size:11px}.summary{display:flex;gap:8px;overflow:auto;padding-top:9px;white-space:nowrap}.chip{background:#1b2a40;border:1px solid #354963;border-radius:6px;padding:5px 8px;color:#cbd8e8}.wrap{padding:8px}.tablebox{height:calc(100dvh - 145px);min-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0e1828;position:relative}.tablebox::-webkit-scrollbar{height:12px;width:12px}.tablebox::-webkit-scrollbar-thumb{background:#51647c;border-radius:8px}table{border-collapse:separate;border-spacing:0;min-width:1450px;width:max-content;font-variant-numeric:tabular-nums}thead th{position:sticky;top:0;z-index:5;background:#203149;color:#f2f6fb;white-space:nowrap;cursor:pointer;user-select:none;padding:10px 9px;border-left:1px solid #63738a;border-bottom:2px solid #8494a9;font-weight:bold}tbody td{padding:8px 9px;white-space:nowrap;text-align:center;border-left:1px solid #40516a;border-bottom:1px solid #40516a}tbody tr:nth-child(even){background:#142238}tbody tr:hover{background:#263b57}.symbol{font-weight:bold;color:#fff;background:#1d3048}.col-lastbase{background:var(--blue)!important}.col-closebase{background:var(--pink)!important}.col-days{background:var(--purple)!important}.col-optionlast{background:var(--yellow)!important}.col-bid,.col-bidvol{background:var(--green)!important}.col-ask{background:var(--orange)!important}.grouphead td{position:sticky;right:0;background:#263b55;color:#fff;text-align:right;font-weight:bold;padding:9px 12px;border-top:2px solid #7589a4}.sortmark{color:#ffd76a;margin-right:5px}.dragging{opacity:.45}.drop-target{outline:2px dashed #7dc4ff;outline-offset:-3px}.empty{padding:35px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{background:#142238;border:1px solid #536984;border-radius:10px;padding:16px;width:min(650px,100%);max-height:85vh;overflow:auto}.dialog h3{margin:0 0 12px}.apirow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border-bottom:1px solid #34445b}.ok{color:#5be0a4}.warn{color:#ffd36a}.bad{color:#ff8585}.muted{color:var(--muted)}.small{font-size:11px}.group-toggle{background:transparent;border:0;color:inherit;padding:0;font:inherit}.hidden{display:none!important}
+@media(max-width:700px){.brand{font-size:15px}.top{padding:8px}.tablebox{height:calc(100dvh - 158px)}button{padding:9px 10px}.summary{font-size:11px}}
+</style></head>
 <body>
-
-<h2>دیده‌بان اختیار معامله</h2>
-
-<div class="controls">
-  <button id="refreshBtn" onclick="loadData()">
-    به‌روزرسانی اطلاعات
-  </button>
-
-  <input
-    id="search"
-    type="text"
-    placeholder="جست‌وجوی نماد..."
-    oninput="renderTable()"
-  >
-</div>
-
-<div class="info" id="status">
-  برای دریافت اطلاعات، دکمه به‌روزرسانی را بزنید.
-</div>
-
-<div class="info" id="updated"></div>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-  <th>نماد اختیار</th>
-  <th>روز مانده</th>
-  <th>قیمت اعمال</th>
-  <th>آخرین قیمت پایه</th>
-  <th>قیمت پایانی پایه</th>
-  <th>آخرین قیمت اختیار</th>
-  <th>اختلاف آخرین پایه با اعمال</th>
-  <th>درصد اختلاف آخرین پایه</th>
-  <th>اختلاف پایانی پایه با اعمال</th>
-  <th>درصد اختلاف پایانی پایه</th>
-</tr>
-</thead>
-
-<tbody id="tableBody">
-<tr>
-<td colspan="10">هنوز اطلاعاتی دریافت نشده است.</td>
-</tr>
-</tbody>
-</table>
-</div>
-
+<header class="top"><div class="brand">دیده‌بان اختیار معامله TSETMC</div><div class="bar"><button class="primary" id="refreshBtn">به‌روزرسانی اطلاعات</button><button id="groupBtn">گروه‌بندی: روشن</button><button id="apiBtn">وضعیت APIها</button><span class="status" id="status">آماده دریافت اطلاعات</span></div><div class="summary"><span class="chip" id="countAll">قراردادها: —</span><span class="chip" id="countCalls">اختیار خرید: —</span><span class="chip" id="countPuts">اختیار فروش: —</span><span class="chip" id="lastUpdate">آخرین به‌روزرسانی: —</span></div></header>
+<main class="wrap"><div class="tablebox" id="tablebox"><table id="watch"><thead><tr id="head"></tr></thead><tbody id="body"><tr><td class="empty">برای دریافت اطلاعات، دکمه به‌روزرسانی را بزنید.</td></tr></tbody></table></div></main>
+<div class="modal" id="apiModal"><div class="dialog"><div class="bar" style="justify-content:space-between"><h3>وضعیت APIها</h3><button id="closeApi">بستن</button></div><div id="apiContent"></div><p class="small muted">سلامت API اصلی در هر به‌روزرسانی از همان پاسخ دریافت‌شده ارزیابی می‌شود. اطلاعات این پنل پس از هر دریافت موفق یا ناموفق به‌روزرسانی می‌شود.</p></div></div>
 <script>
-
-const API =
-"https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/1";
-
-let allRows = [];
-
-function number(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : 0;
-}
-
-function format(value) {
-  return number(value).toLocaleString("en-US");
-}
-
-function formatPercent(value) {
-  if (!Number.isFinite(value)) return "-";
-  return value.toFixed(2) + "%";
-}
-
-function difference(base, strike) {
-  return number(base) - number(strike);
-}
-
-function percentage(base, strike) {
-  if (!number(strike)) return NaN;
-  return difference(base, strike) / number(strike) * 100;
-}
-
-function cellClass(value) {
-  return value < 0 ? "negative" : "positive";
-}
-
-async function loadData() {
-
-  const button = document.getElementById("refreshBtn");
-  const status = document.getElementById("status");
-
-  button.disabled = true;
-  button.textContent = "در حال دریافت...";
-  status.textContent = "در حال اتصال مستقیم به TSETMC...";
-
-  try {
-
-    const response = await fetch(API, {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if (!data.instrumentOptMarketWatch ||
-        !Array.isArray(data.instrumentOptMarketWatch)) {
-      throw new Error("ساختار اطلاعات دریافتی معتبر نیست.");
-    }
-
-    allRows = [];
-
-    for (const item of data.instrumentOptMarketWatch) {
-
-      const baseLast = number(item.pDrCotVal_UA);
-      const baseClosing = number(item.pClosing_UA);
-      const strike = number(item.strikePrice);
-      const days = number(item.remainedDay);
-
-      if (item.lVal18AFC_C) {
-        allRows.push({
-          symbol: item.lVal18AFC_C,
-          type: "خرید",
-          days,
-          strike,
-          baseLast,
-          baseClosing,
-          optionLast: number(item.pDrCotVal_C)
-        });
-      }
-
-      if (item.lVal18AFC_P) {
-        allRows.push({
-          symbol: item.lVal18AFC_P,
-          type: "فروش",
-          days,
-          strike,
-          baseLast,
-          baseClosing,
-          optionLast: number(item.pDrCotVal_P)
-        });
-      }
-    }
-
-    renderTable();
-
-    status.textContent =
-      "دریافت موفق؛ تعداد قراردادها: " +
-      allRows.length.toLocaleString("en-US");
-
-    document.getElementById("updated").textContent =
-      "آخرین به‌روزرسانی: " +
-      new Date().toLocaleString("fa-IR");
-
-  } catch (error) {
-
-    status.textContent =
-      "خطا در دریافت اطلاعات: " + error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "به‌روزرسانی اطلاعات";
-
-  }
-}
-
-function renderTable() {
-
-  const body = document.getElementById("tableBody");
-  const query = document.getElementById("search")
-    .value.trim().toLowerCase();
-
-  const filtered = allRows.filter(row =>
-    row.symbol.toLowerCase().includes(query)
-  );
-
-  if (!filtered.length) {
-    body.innerHTML =
-      '<tr><td colspan="10">قراردادی پیدا نشد.</td></tr>';
-    return;
-  }
-
-  body.innerHTML = filtered.map(row => {
-
-    const diffLast = difference(row.baseLast, row.strike);
-    const diffClosing = difference(row.baseClosing, row.strike);
-
-    const pctLast = percentage(row.baseLast, row.strike);
-    const pctClosing = percentage(row.baseClosing, row.strike);
-
-    return `
-    <tr>
-      <td class="symbol">${row.symbol}</td>
-      <td>${format(row.days)}</td>
-      <td>${format(row.strike)}</td>
-      <td>${format(row.baseLast)}</td>
-      <td>${format(row.baseClosing)}</td>
-      <td>${format(row.optionLast)}</td>
-
-      <td class="${cellClass(diffLast)}">
-        ${format(diffLast)}
-      </td>
-
-      <td class="${cellClass(pctLast)}">
-        ${formatPercent(pctLast)}
-      </td>
-
-      <td class="${cellClass(diffClosing)}">
-        ${format(diffClosing)}
-      </td>
-
-      <td class="${cellClass(pctClosing)}">
-        ${formatPercent(pctClosing)}
-      </td>
-    </tr>
-    `;
-
-  }).join("");
-}
-
-</script>
-
-</body>
-</html>
+(()=>{'use strict';
+const API='https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/1';
+const INFO='https://cdn.tsetmc.com/api/Instrument/GetInstrumentInfo/';
+const $=id=>document.getElementById(id);let records=[],sectorMap={},grouped=true,sortKey=localStorage.getItem('ow_sort')||'symbol',sortDir=localStorage.getItem('ow_sortdir')||'asc',apiStates=[],lastSchema='';
+const cols=[
+ ['symbol','نماد','symbol'],['base','دارایی پایه',''],['type','نوع',''],['strike','قیمت اعمال',''],['lastBase','آخرین قیمت پایه','col-lastbase'],['closeBase','قیمت پایانی پایه','col-closebase'],['lastDiff','اختلاف آخرین پایه با اعمال',''],['closeDiff','اختلاف پایانی پایه با اعمال',''],['days','روز مانده','col-days'],['last','آخرین قیمت اختیار','col-optionlast'],['close','قیمت پایانی اختیار',''],['oi','موقعیت باز',''],['bid','قیمت تقاضا','col-bid'],['bidvol','حجم تقاضا','col-bidvol'],['ask','قیمت عرضه','col-ask'],['askvol','حجم عرضه',''],['trades','تعداد معاملات',''],['volume','حجم معاملات',''],['yoi','موقعیت باز روز قبل',''],['notional','ارزش مفهومی','']
+];let order=JSON.parse(localStorage.getItem('ow_columns')||'null')||cols.map(c=>c[0]);order=['symbol',...order.filter(x=>x!=='symbol'&&cols.some(c=>c[0]===x))];
+const fmt=v=>v===null||v===undefined?'—':Number(v).toLocaleString('en-US');
+function jalali(yyyymmdd){if(!yyyymmdd)return '—';let s=String(yyyymmdd);let y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(y,m-1,d))}catch(e){return s}}
+function val(r,k){return r[k]===undefined?0:Number(r[k])||0}
+function makeRows(){let out=[];for(const r of records){if(Number(r.remainedDay)<0)continue;for(const t of ['C','P']){let call=t==='C',baseLast=val(r,'pDrCotVal_UA'),baseClose=val(r,'pClosing_UA'),strike=val(r,'strikePrice');let b=call?baseLast-strike:strike-baseLast,bc=call?baseClose-strike:strike-baseClose;let name=r['lVal18AFC_'+t]||'';out.push({id:r['insCode_'+t],symbol:name,base:r.lval30_UA||'',type:call?'خرید':'فروش',typeKey:t,strike,lastBase:baseLast,closeBase:baseClose,lastDiff:b,closeDiff:bc,days:val(r,'remainedDay'),last:val(r,'pDrCotVal_'+t),close:val(r,'pClosing_'+t),oi:val(r,'oP_'+t),bid:val(r,'pMeDem_'+t),bidvol:val(r,'qTitMeDem_'+t),ask:val(r,'pMeOf_'+t),askvol:val(r,'qTitMeOf_'+t),trades:val(r,'zTotTran_'+t),volume:val(r,'qTotTran5J_'+t),yoi:val(r,'yesterdayOP_'+t),notional:val(r,'notionalValue_'+t),ua:r.uaInsCode,sector:sectorMap[r.uaInsCode]||'در انتظار دریافت گروه'})}}return out}
+function diffText(n,strike){let pct=strike?100*n/strike:0;return `${fmt(n)} (${pct.toFixed(2)}٪)`}
+function cell(r,k){switch(k){case'lastDiff':return diffText(r.lastDiff,r.strike);case'closeDiff':return diffText(r.closeDiff,r.strike);default:return fmt(r[k])}}
+function render(){let rows=makeRows();const cmp=(a,b)=>{let x=a[sortKey],y=b[sortKey];if(sortKey==='symbol'||sortKey==='base'){let z=String(x).localeCompare(String(y),'fa');return sortDir==='asc'?z:-z}let z=(Number(x)||0)-(Number(y)||0);return sortDir==='asc'?z:-z};if(grouped){let buckets={};for(const r of rows)(buckets[r.sector]??=[]).push(r);let names=Object.keys(buckets).sort((a,b)=>{let af=/صندوق/.test(a)?0:1,bf=/صندوق/.test(b)?0:1;return af-bf||a.localeCompare(b,'fa')});rows=names.flatMap(n=>buckets[n].sort(cmp))}else rows.sort(cmp);$('head').innerHTML=order.map(k=>{let col=cols.find(c=>c[0]===k);return `<th draggable="${k!=='symbol'}" data-col="${k}" class="${col[2]}">${col[1]}${sortKey===k?`<span class="sortmark">${sortDir==='asc'?'▲':'▼'}</span>`:''}</th>`}).join('');
+let html='';let current='';for(const r of rows){if(grouped&&r.sector!==current){current=r.sector;html+=`<tr class="grouphead"><td colspan="${order.length}">▾ ${esc(current)}</td></tr>`}html+=`<tr>${order.map(k=>`<td class="${(cols.find(c=>c[0]===k)||[])[2]||''} ${k==='symbol'?'symbol':''}">${k==='symbol'?esc(r.symbol):k==='base'?esc(r.base):k==='type'?r.type:k==='days'?fmt(r.days):cell(r,k)}</td>`).join('')}</tr>`}
+$('body').innerHTML=html||'<tr><td class="empty">داده‌ای برای نمایش وجود ندارد.</td></tr>';$('countAll').textContent=`قراردادها: ${fmt(rows.length)}`;$('countCalls').textContent=`اختیار خرید: ${fmt(rows.filter(r=>r.typeKey==='C').length)}`;$('countPuts').textContent=`اختیار فروش: ${fmt(rows.filter(r=>r.typeKey==='P').length)}`;bindHeaders()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bindHeaders(){document.querySelectorAll('th[data-col]').forEach(th=>{th.onclick=()=>{let k=th.dataset.col;if(sortKey===k)sortDir=sortDir==='asc'?'desc':'asc';else{sortKey=k;sortDir=(k==='symbol'||k==='base')?'asc':'desc'}localStorage.setItem('ow_sort',sortKey);localStorage.setItem('ow_sortdir',sortDir);render()};th.ondragstart=e=>{if(th.dataset.col==='symbol'){e.preventDefault();return}e.dataTransfer.setData('text/plain',th.dataset.col);th.classList.add('dragging')};th.ondragend=()=>th.classList.remove('dragging');th.ondragover=e=>{e.preventDefault();th.classList.add('drop-target')};th.ondragleave=()=>th.classList.remove('drop-target');th.ondrop=e=>{e.preventDefault();th.classList.remove('drop-target');let from=e.dataTransfer.getData('text/plain'),to=th.dataset.col;if(!from||from==='symbol'||to==='symbol'||from===to)return;let a=order.indexOf(from),b=order.indexOf(to);order.splice(a,1);if(a<b)b--;order.splice(b,0,from);order=['symbol',...order.filter(x=>x!=='symbol')];localStorage.setItem('ow_columns',JSON.stringify(order));render()}})}
+async function fetchJson(url){let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);return await res.json()}
+async function refresh(){if($('refreshBtn').disabled)return;$('refreshBtn').disabled=true;$('status').textContent='در حال دریافت اطلاعات از TSETMC…';let started=Date.now();try{let data=await fetchJson(API);let arr=data.instrumentOptMarketWatch;if(!Array.isArray(arr)||!arr.length)throw new Error('ساختار پاسخ یا فهرست قراردادها معتبر نیست');let keys=Object.keys(arr[0]).sort();let schema=keys.join('|');let schemaChanged=lastSchema&&schema!==lastSchema;lastSchema=schema;let newSectors={...sectorMap};let unique=[...new Set(arr.map(x=>x.uaInsCode).filter(Boolean))];let infoErrors=0,done=0;await Promise.all(unique.map(async code=>{try{let x=await fetchJson(INFO+encodeURIComponent(code));let info=x.instrumentInfo||x;let sector=info.sector?.lSecVal||info.sector?.cSecVal||info.sectorName;if(sector)newSectors[code]=String(sector).trim()}catch(e){infoErrors++}finally{done++}}));records=arr;sectorMap=newSectors;localStorage.setItem('ow_sector',JSON.stringify(sectorMap));localStorage.setItem('ow_schema',schema);apiStates=[{name:'دیده‌بان اصلی اختیار معامله',url:API,status:'ok',detail:`HTTP 200؛ ${arr.length} رکورد؛ ${keys.length} فیلد${schemaChanged?'؛ هشدار: ساختار فیلدها تغییر کرده':''}`,time:new Date().toLocaleString('fa-IR')},{name:'اطلاعات گروه دارایی پایه',url:INFO+'{uaInsCode}',status:infoErrors?'warn':'ok',detail:`${unique.length-infoErrors} موفق از ${unique.length} درخواست؛ ${infoErrors} خطا`,time:new Date().toLocaleString('fa-IR')}];$('lastUpdate').textContent='آخرین به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR');$('status').textContent=`دریافت موفق؛ ${arr.length} رکورد پایه، ${Date.now()-started} میلی‌ثانیه${schemaChanged?'؛ تغییر ساختار API شناسایی شد':''}`;render()}catch(e){apiStates=[{name:'دیده‌بان اصلی اختیار معامله',url:API,status:'bad',detail:String(e.message||e),time:new Date().toLocaleString('fa-IR')}];$('status').textContent='خطا در دریافت اطلاعات؛ داده قبلی حفظ شد';}finally{$('refreshBtn').disabled=false}}
+function showApi(){let html=apiStates.length?apiStates.map(a=>`<div class="apirow"><div><b>${esc(a.name)}</b><div class="small muted">${esc(a.url)}</div><div class="small">${esc(a.detail)}</div><div class="small muted">آخرین بررسی: ${esc(a.time)}</div></div><b class="${a.status==='ok'?'ok':a.status==='warn'?'warn':'bad'}">${a.status==='ok'?'سالم':a.status==='warn'?'هشدار':'خطا'}</b></div>`).join(''):'<p class="muted">هنوز بررسی‌ای انجام نشده است. ابتدا اطلاعات را به‌روزرسانی کنید.</p>';$('apiContent').innerHTML=html;$('apiModal').classList.add('show')}
+$('refreshBtn').onclick=refresh;$('groupBtn').onclick=()=>{grouped=!grouped;$('groupBtn').textContent='گروه‌بندی: '+(grouped?'روشن':'خاموش');render()};$('apiBtn').onclick=showApi;$('closeApi').onclick=()=>$('apiModal').classList.remove('show');$('apiModal').onclick=e=>{if(e.target===$('apiModal'))$('apiModal').classList.remove('show')};
+try{sectorMap=JSON.parse(localStorage.getItem('ow_sector')||'{}')}catch(e){};try{lastSchema=localStorage.getItem('ow_schema')||''}catch(e){};refresh();
+})();
+</script></body></html>
