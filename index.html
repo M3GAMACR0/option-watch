@@ -1,40 +1,304 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101827"><title>دیده‌بان اختیار معامله</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>دیده‌بان اختیار معامله TSETMC</title>
 <style>
-:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#34445b;--txt:#e8eef7;--muted:#9eacc0;--green:#173d32;--orange:#49301c;--blue:#163d65;--pink:#51263f;--purple:#3c2c60;--yellow:#4b421b;--accent:#2b82d9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;font-size:13px}.top{position:sticky;top:0;z-index:20;background:#101827;padding:10px;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #0006}.brand{font-size:17px;font-weight:bold;margin:0 0 9px}.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}button{border:1px solid #52647c;border-radius:7px;padding:9px 13px;background:#20324c;color:white;font-weight:bold;font-size:13px}button.primary{background:#1768aa;border-color:#2786ce}button:disabled{opacity:.5}.status{margin-right:auto;color:var(--muted);font-size:11px}.summary{display:flex;gap:8px;overflow:auto;padding-top:9px;white-space:nowrap}.chip{background:#1b2a40;border:1px solid #354963;border-radius:6px;padding:5px 8px;color:#cbd8e8}.wrap{padding:8px}.tablebox{height:calc(100dvh - 145px);min-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0e1828;position:relative}.tablebox::-webkit-scrollbar{height:12px;width:12px}.tablebox::-webkit-scrollbar-thumb{background:#51647c;border-radius:8px}table{border-collapse:separate;border-spacing:0;min-width:1450px;width:max-content;font-variant-numeric:tabular-nums}thead th{position:sticky;top:0;z-index:5;background:#203149;color:#f2f6fb;white-space:nowrap;cursor:pointer;user-select:none;padding:10px 9px;border-left:1px solid #63738a;border-bottom:2px solid #8494a9;font-weight:bold}tbody td{padding:8px 9px;white-space:nowrap;text-align:center;border-left:1px solid #40516a;border-bottom:1px solid #40516a}tbody tr:nth-child(even){background:#142238}tbody tr:hover{background:#263b57}.symbol{font-weight:bold;color:#fff;background:#1d3048}.col-lastbase{background:var(--blue)!important}.col-closebase{background:var(--pink)!important}.col-days{background:var(--purple)!important}.col-optionlast{background:var(--yellow)!important}.col-bid,.col-bidvol{background:var(--green)!important}.col-ask{background:var(--orange)!important}.grouphead td{position:sticky;right:0;background:#263b55;color:#fff;text-align:right;font-weight:bold;padding:9px 12px;border-top:2px solid #7589a4}.sortmark{color:#ffd76a;margin-right:5px}.dragging{opacity:.45}.drop-target{outline:2px dashed #7dc4ff;outline-offset:-3px}.empty{padding:35px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.dialog{background:#142238;border:1px solid #536984;border-radius:10px;padding:16px;width:min(650px,100%);max-height:85vh;overflow:auto}.dialog h3{margin:0 0 12px}.apirow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border-bottom:1px solid #34445b}.ok{color:#5be0a4}.warn{color:#ffd36a}.bad{color:#ff8585}.muted{color:var(--muted)}.small{font-size:11px}.group-toggle{background:transparent;border:0;color:inherit;padding:0;font:inherit}.hidden{display:none!important}
-@media(max-width:700px){.brand{font-size:15px}.top{padding:8px}.tablebox{height:calc(100dvh - 158px)}button{padding:9px 10px}.summary{font-size:11px}}
-</style></head>
+:root{
+ --bg:#fff;--panel:#fff;--line:#d9dee7;--text:#202733;--muted:#657080;
+ --green:#e5f3e9;--orange:#fff0df;--blue:#e4efff;--pink:#f9e6ef;
+ --purple:#eee8ff;--yellow:#fff6d9;--accent:#1768aa;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#fff;color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:13px}
+body{overflow:hidden}
+.top{position:relative;z-index:10;background:#fff;padding:9px 10px;border-bottom:1px solid var(--line)}
+.brand{font-size:16px;font-weight:bold;margin:0 0 9px}
+.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button{border:1px solid #c8d0dc;border-radius:7px;padding:9px 12px;background:#fff;color:#202733;font-weight:bold;font-size:13px}
+button.primary{background:#fff;border-color:#8ca4c2;color:#174f83}
+button:disabled{opacity:.55}
+.status{margin-right:auto;color:var(--muted);font-size:11px}
+.summary{display:flex;gap:8px;overflow:auto;padding-top:8px;white-space:nowrap}
+.chip{background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:#394454}
+.wrap{padding:7px;background:#fff}
+.tablebox{height:calc(100vh - 145px);height:calc(100dvh - 145px);min-height:250px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff;position:relative;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;min-width:1150px;width:max-content;font-variant-numeric:tabular-nums;background:#fff}
+thead th{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#fff;color:#202733;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;padding:10px 9px;border-left:1px solid var(--line);border-bottom:2px solid #aeb8c6;font-weight:bold}
+tbody td{padding:8px 9px;white-space:nowrap;text-align:center;background:#fff;border-left:1px solid #e0e4ea;border-bottom:1px solid #e0e4ea}
+.symbol{font-weight:bold;color:#172536;background:#fff!important}
+.col-lastbase{background:var(--blue)!important}
+.col-closebase{background:var(--pink)!important}
+.col-days{background:var(--purple)!important}
+.col-optionlast{background:var(--yellow)!important}
+.col-bid,.col-bidvol{background:var(--green)!important}
+.col-ask{background:var(--orange)!important}
+.grouphead td{position:sticky;right:0;z-index:2;background:#fff!important;color:#303b49;text-align:right;font-weight:bold;padding:9px 12px;border-top:2px solid #cbd2dc}
+.sortmark{color:#315d89;margin-right:5px}
+.dragging{opacity:.45}
+.drop-target{outline:2px dashed #397dbb;outline-offset:-3px}
+.empty{padding:35px;text-align:center;color:var(--muted);background:#fff!important}
+.modal{position:fixed;inset:0;background:#0005;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.dialog{background:#fff;border:1px solid #cbd2dc;border-radius:10px;padding:16px;width:min(650px,100%);max-height:85vh;overflow:auto}
+.dialog h3{margin:0 0 12px}
+.apirow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border-bottom:1px solid var(--line);background:#fff}
+.ok{color:#16834b}.warn{color:#9a6500}.bad{color:#b3261e}.muted{color:var(--muted)}.small{font-size:11px}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .brand{font-size:15px}.top{padding:8px}.tablebox{height:calc(100vh - 158px);height:calc(100dvh - 158px)}
+ button{padding:9px 10px}.summary{font-size:11px}
+}
+</style>
+</head>
 <body>
-<header class="top"><div class="brand">دیده‌بان اختیار معامله TSETMC</div><div class="bar"><button class="primary" id="refreshBtn">به‌روزرسانی اطلاعات</button><button id="groupBtn">گروه‌بندی: روشن</button><button id="apiBtn">وضعیت APIها</button><span class="status" id="status">آماده دریافت اطلاعات</span></div><div class="summary"><span class="chip" id="countAll">قراردادها: —</span><span class="chip" id="countCalls">اختیار خرید: —</span><span class="chip" id="countPuts">اختیار فروش: —</span><span class="chip" id="lastUpdate">آخرین به‌روزرسانی: —</span></div></header>
-<main class="wrap"><div class="tablebox" id="tablebox"><table id="watch"><thead><tr id="head"></tr></thead><tbody id="body"><tr><td class="empty">برای دریافت اطلاعات، دکمه به‌روزرسانی را بزنید.</td></tr></tbody></table></div></main>
-<div class="modal" id="apiModal"><div class="dialog"><div class="bar" style="justify-content:space-between"><h3>وضعیت APIها</h3><button id="closeApi">بستن</button></div><div id="apiContent"></div><p class="small muted">سلامت API اصلی در هر به‌روزرسانی از همان پاسخ دریافت‌شده ارزیابی می‌شود. اطلاعات این پنل پس از هر دریافت موفق یا ناموفق به‌روزرسانی می‌شود.</p></div></div>
+<header class="top">
+ <div class="brand">دیده‌بان اختیار معامله TSETMC</div>
+ <div class="bar">
+  <button class="primary" id="refreshBtn">به‌روزرسانی اطلاعات</button>
+  <button id="groupBtn">گروه‌بندی: روشن</button>
+  <button id="apiBtn">وضعیت APIها</button>
+  <span class="status" id="status">آماده دریافت اطلاعات</span>
+ </div>
+ <div class="summary">
+  <span class="chip" id="countAll">قراردادها: —</span>
+  <span class="chip" id="countCalls">اختیار خرید: —</span>
+  <span class="chip" id="countPuts">اختیار فروش: —</span>
+  <span class="chip" id="lastUpdate">آخرین به‌روزرسانی: —</span>
+ </div>
+</header>
+<main class="wrap">
+ <div class="tablebox" id="tablebox">
+  <table id="watch">
+   <thead><tr id="head"></tr></thead>
+   <tbody id="body"><tr><td class="empty">برای دریافت اطلاعات، دکمه به‌روزرسانی را بزنید.</td></tr></tbody>
+  </table>
+ </div>
+</main>
+<div class="modal" id="apiModal">
+ <div class="dialog">
+  <div class="bar" style="justify-content:space-between"><h3>وضعیت APIها</h3><button id="closeApi">بستن</button></div>
+  <div id="apiContent"></div>
+  <p class="small muted">وضعیت هر دو بازار و دریافت گروه صنعت دارایی‌های پایه در این بخش نمایش داده می‌شود.</p>
+ </div>
+</div>
 <script>
 (()=>{'use strict';
-const API='https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/1';
+const URLS=[
+ {name:'بورس',url:'https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/1'},
+ {name:'فرابورس',url:'https://cdn.tsetmc.com/api/Instrument/GetInstrumentOptionMarketWatch/2'}
+];
 const INFO='https://cdn.tsetmc.com/api/Instrument/GetInstrumentInfo/';
-const $=id=>document.getElementById(id);let records=[],sectorMap={},grouped=true,sortKey=localStorage.getItem('ow_sort')||'symbol',sortDir=localStorage.getItem('ow_sortdir')||'asc',apiStates=[],lastSchema='';
+const $=id=>document.getElementById(id);
+let records=[],sectorMap={},grouped=true,sortKey=localStorage.getItem('ow_sort')||'symbol',sortDir=localStorage.getItem('ow_sortdir')||'asc',apiStates=[],lastSchema='';
 const cols=[
- ['symbol','نماد','symbol'],['base','دارایی پایه',''],['type','نوع',''],['strike','قیمت اعمال',''],['lastBase','آخرین قیمت پایه','col-lastbase'],['closeBase','قیمت پایانی پایه','col-closebase'],['lastDiff','اختلاف آخرین پایه با اعمال',''],['closeDiff','اختلاف پایانی پایه با اعمال',''],['days','روز مانده','col-days'],['last','آخرین قیمت اختیار','col-optionlast'],['close','قیمت پایانی اختیار',''],['oi','موقعیت باز',''],['bid','قیمت تقاضا','col-bid'],['bidvol','حجم تقاضا','col-bidvol'],['ask','قیمت عرضه','col-ask'],['askvol','حجم عرضه',''],['trades','تعداد معاملات',''],['volume','حجم معاملات',''],['yoi','موقعیت باز روز قبل',''],['notional','ارزش مفهومی','']
-];let order=JSON.parse(localStorage.getItem('ow_columns')||'null')||cols.map(c=>c[0]);order=['symbol',...order.filter(x=>x!=='symbol'&&cols.some(c=>c[0]===x))];
-const fmt=v=>v===null||v===undefined?'—':Number(v).toLocaleString('en-US');
-function jalali(yyyymmdd){if(!yyyymmdd)return '—';let s=String(yyyymmdd);let y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(y,m-1,d))}catch(e){return s}}
-function val(r,k){return r[k]===undefined?0:Number(r[k])||0}
-function makeRows(){let out=[];for(const r of records){if(Number(r.remainedDay)<0)continue;for(const t of ['C','P']){let call=t==='C',baseLast=val(r,'pDrCotVal_UA'),baseClose=val(r,'pClosing_UA'),strike=val(r,'strikePrice');let b=call?baseLast-strike:strike-baseLast,bc=call?baseClose-strike:strike-baseClose;let name=r['lVal18AFC_'+t]||'';out.push({id:r['insCode_'+t],symbol:name,base:r.lval30_UA||'',type:call?'خرید':'فروش',typeKey:t,strike,lastBase:baseLast,closeBase:baseClose,lastDiff:b,closeDiff:bc,days:val(r,'remainedDay'),last:val(r,'pDrCotVal_'+t),close:val(r,'pClosing_'+t),oi:val(r,'oP_'+t),bid:val(r,'pMeDem_'+t),bidvol:val(r,'qTitMeDem_'+t),ask:val(r,'pMeOf_'+t),askvol:val(r,'qTitMeOf_'+t),trades:val(r,'zTotTran_'+t),volume:val(r,'qTotTran5J_'+t),yoi:val(r,'yesterdayOP_'+t),notional:val(r,'notionalValue_'+t),ua:r.uaInsCode,sector:sectorMap[r.uaInsCode]||'در انتظار دریافت گروه'})}}return out}
+ ['symbol','نماد',''],['strike','قیمت اعمال',''],['lastBase','آخرین قیمت پایه','col-lastbase'],
+ ['closeBase','قیمت پایانی پایه','col-closebase'],['lastDiff','اختلاف آخرین پایه با اعمال',''],
+ ['closeDiff','اختلاف پایانی پایه با اعمال',''],['days','روز مانده','col-days'],
+ ['last','آخرین قیمت اختیار','col-optionlast'],['oi','موقعیت باز',''],
+ ['bid','قیمت تقاضا','col-bid'],['bidvol','حجم تقاضا','col-bidvol'],['ask','قیمت عرضه','col-ask']
+];
+const defaultOrder=cols.map(c=>c[0]);
+function readOrder(){try{let a=JSON.parse(localStorage.getItem('ow_columns')||'null');if(!Array.isArray(a))return defaultOrder.slice();return ['symbol',...a.filter(k=>k!=='symbol'&&cols.some(c=>c[0]===k))].filter((x,i,a)=>a.indexOf(x)===i)}catch(e){return defaultOrder.slice()}}
+let order=readOrder();
+const fmt=v=>v===null||v===undefined||v===''?'—':Number(v).toLocaleString('en-US');
+const num=(v)=>{let n=Number(v);return Number.isFinite(n)?n:0};
+function jalali(yyyymmdd){
+ if(!yyyymmdd)return '—';let s=String(yyyymmdd),y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);
+ try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(y,m-1,d))}catch(e){return s}
+}
+function val(r,k){return num(r[k])}
+function getRows(){
+ let out=[];
+ for(const r of records){
+  if(num(r.remainedDay)<0)continue;
+  for(const t of ['C','P']){
+   const call=t==='C',baseLast=val(r,'pDrCotVal_UA'),baseClose=val(r,'pClosing_UA'),strike=val(r,'strikePrice');
+   const d1=call?baseLast-strike:strike-baseLast,d2=call?baseClose-strike:strike-baseClose;
+   out.push({id:String(r['insCode_'+t]||''),symbol:r['lVal18AFC_'+t]||'',strike,lastBase:baseLast,closeBase:baseClose,
+    lastDiff:d1,closeDiff:d2,days:val(r,'remainedDay'),last:val(r,'pDrCotVal_'+t),oi:val(r,'oP_'+t),
+    bid:val(r,'pMeDem_'+t),bidvol:val(r,'qTitMeDem_'+t),ask:val(r,'pMeOf_'+t),
+    typeKey:t,ua:String(r.uaInsCode||''),base:r.lval30_UA||'',sector:sectorMap[String(r.uaInsCode||'')]||'در انتظار دریافت گروه'})
+  }
+ }
+ return out;
+}
 function diffText(n,strike){let pct=strike?100*n/strike:0;return `${fmt(n)} (${pct.toFixed(2)}٪)`}
-function cell(r,k){switch(k){case'lastDiff':return diffText(r.lastDiff,r.strike);case'closeDiff':return diffText(r.closeDiff,r.strike);default:return fmt(r[k])}}
-function render(){let rows=makeRows();const cmp=(a,b)=>{let x=a[sortKey],y=b[sortKey];if(sortKey==='symbol'||sortKey==='base'){let z=String(x).localeCompare(String(y),'fa');return sortDir==='asc'?z:-z}let z=(Number(x)||0)-(Number(y)||0);return sortDir==='asc'?z:-z};if(grouped){let buckets={};for(const r of rows)(buckets[r.sector]??=[]).push(r);let names=Object.keys(buckets).sort((a,b)=>{let af=/صندوق/.test(a)?0:1,bf=/صندوق/.test(b)?0:1;return af-bf||a.localeCompare(b,'fa')});rows=names.flatMap(n=>buckets[n].sort(cmp))}else rows.sort(cmp);$('head').innerHTML=order.map(k=>{let col=cols.find(c=>c[0]===k);return `<th draggable="${k!=='symbol'}" data-col="${k}" class="${col[2]}">${col[1]}${sortKey===k?`<span class="sortmark">${sortDir==='asc'?'▲':'▼'}</span>`:''}</th>`}).join('');
-let html='';let current='';for(const r of rows){if(grouped&&r.sector!==current){current=r.sector;html+=`<tr class="grouphead"><td colspan="${order.length}">▾ ${esc(current)}</td></tr>`}html+=`<tr>${order.map(k=>`<td class="${(cols.find(c=>c[0]===k)||[])[2]||''} ${k==='symbol'?'symbol':''}">${k==='symbol'?esc(r.symbol):k==='base'?esc(r.base):k==='type'?r.type:k==='days'?fmt(r.days):cell(r,k)}</td>`).join('')}</tr>`}
-$('body').innerHTML=html||'<tr><td class="empty">داده‌ای برای نمایش وجود ندارد.</td></tr>';$('countAll').textContent=`قراردادها: ${fmt(rows.length)}`;$('countCalls').textContent=`اختیار خرید: ${fmt(rows.filter(r=>r.typeKey==='C').length)}`;$('countPuts').textContent=`اختیار فروش: ${fmt(rows.filter(r=>r.typeKey==='P').length)}`;bindHeaders()}
+function display(r,k){
+ if(k==='lastDiff')return diffText(r.lastDiff,r.strike);
+ if(k==='closeDiff')return diffText(r.closeDiff,r.strike);
+ return fmt(r[k]);
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function bindHeaders(){document.querySelectorAll('th[data-col]').forEach(th=>{th.onclick=()=>{let k=th.dataset.col;if(sortKey===k)sortDir=sortDir==='asc'?'desc':'asc';else{sortKey=k;sortDir=(k==='symbol'||k==='base')?'asc':'desc'}localStorage.setItem('ow_sort',sortKey);localStorage.setItem('ow_sortdir',sortDir);render()};th.ondragstart=e=>{if(th.dataset.col==='symbol'){e.preventDefault();return}e.dataTransfer.setData('text/plain',th.dataset.col);th.classList.add('dragging')};th.ondragend=()=>th.classList.remove('dragging');th.ondragover=e=>{e.preventDefault();th.classList.add('drop-target')};th.ondragleave=()=>th.classList.remove('drop-target');th.ondrop=e=>{e.preventDefault();th.classList.remove('drop-target');let from=e.dataTransfer.getData('text/plain'),to=th.dataset.col;if(!from||from==='symbol'||to==='symbol'||from===to)return;let a=order.indexOf(from),b=order.indexOf(to);order.splice(a,1);if(a<b)b--;order.splice(b,0,from);order=['symbol',...order.filter(x=>x!=='symbol')];localStorage.setItem('ow_columns',JSON.stringify(order));render()}})}
-async function fetchJson(url){let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);return await res.json()}
-async function refresh(){if($('refreshBtn').disabled)return;$('refreshBtn').disabled=true;$('status').textContent='در حال دریافت اطلاعات از TSETMC…';let started=Date.now();try{let data=await fetchJson(API);let arr=data.instrumentOptMarketWatch;if(!Array.isArray(arr)||!arr.length)throw new Error('ساختار پاسخ یا فهرست قراردادها معتبر نیست');let keys=Object.keys(arr[0]).sort();let schema=keys.join('|');let schemaChanged=lastSchema&&schema!==lastSchema;lastSchema=schema;let newSectors={...sectorMap};let unique=[...new Set(arr.map(x=>x.uaInsCode).filter(Boolean))];let infoErrors=0,done=0;await Promise.all(unique.map(async code=>{try{let x=await fetchJson(INFO+encodeURIComponent(code));let info=x.instrumentInfo||x;let sector=info.sector?.lSecVal||info.sector?.cSecVal||info.sectorName;if(sector)newSectors[code]=String(sector).trim()}catch(e){infoErrors++}finally{done++}}));records=arr;sectorMap=newSectors;localStorage.setItem('ow_sector',JSON.stringify(sectorMap));localStorage.setItem('ow_schema',schema);apiStates=[{name:'دیده‌بان اصلی اختیار معامله',url:API,status:'ok',detail:`HTTP 200؛ ${arr.length} رکورد؛ ${keys.length} فیلد${schemaChanged?'؛ هشدار: ساختار فیلدها تغییر کرده':''}`,time:new Date().toLocaleString('fa-IR')},{name:'اطلاعات گروه دارایی پایه',url:INFO+'{uaInsCode}',status:infoErrors?'warn':'ok',detail:`${unique.length-infoErrors} موفق از ${unique.length} درخواست؛ ${infoErrors} خطا`,time:new Date().toLocaleString('fa-IR')}];$('lastUpdate').textContent='آخرین به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR');$('status').textContent=`دریافت موفق؛ ${arr.length} رکورد پایه، ${Date.now()-started} میلی‌ثانیه${schemaChanged?'؛ تغییر ساختار API شناسایی شد':''}`;render()}catch(e){apiStates=[{name:'دیده‌بان اصلی اختیار معامله',url:API,status:'bad',detail:String(e.message||e),time:new Date().toLocaleString('fa-IR')}];$('status').textContent='خطا در دریافت اطلاعات؛ داده قبلی حفظ شد';}finally{$('refreshBtn').disabled=false}}
-function showApi(){let html=apiStates.length?apiStates.map(a=>`<div class="apirow"><div><b>${esc(a.name)}</b><div class="small muted">${esc(a.url)}</div><div class="small">${esc(a.detail)}</div><div class="small muted">آخرین بررسی: ${esc(a.time)}</div></div><b class="${a.status==='ok'?'ok':a.status==='warn'?'warn':'bad'}">${a.status==='ok'?'سالم':a.status==='warn'?'هشدار':'خطا'}</b></div>`).join(''):'<p class="muted">هنوز بررسی‌ای انجام نشده است. ابتدا اطلاعات را به‌روزرسانی کنید.</p>';$('apiContent').innerHTML=html;$('apiModal').classList.add('show')}
-$('refreshBtn').onclick=refresh;$('groupBtn').onclick=()=>{grouped=!grouped;$('groupBtn').textContent='گروه‌بندی: '+(grouped?'روشن':'خاموش');render()};$('apiBtn').onclick=showApi;$('closeApi').onclick=()=>$('apiModal').classList.remove('show');$('apiModal').onclick=e=>{if(e.target===$('apiModal'))$('apiModal').classList.remove('show')};
-try{sectorMap=JSON.parse(localStorage.getItem('ow_sector')||'{}')}catch(e){};try{lastSchema=localStorage.getItem('ow_schema')||''}catch(e){};refresh();
+function compare(a,b){
+ let x=a[sortKey],y=b[sortKey],z;
+ if(sortKey==='symbol')z=String(x).localeCompare(String(y),'fa');
+ else z=(num(x)-num(y));
+ return sortDir==='asc'?z:-z;
+}
+function render(){
+ let rows=getRows();
+ if(grouped){
+  const buckets={};for(const r of rows)(buckets[r.sector]??=[]).push(r);
+  const names=Object.keys(buckets).sort((a,b)=>{
+   const af=/صندوق/.test(a)?0:1,bf=/صندوق/.test(b)?0:1;
+   return af-bf||a.localeCompare(b,'fa');
+  });
+  rows=names.flatMap(n=>buckets[n].sort(compare));
+ }else rows.sort(compare);
+ $('head').innerHTML=order.map(k=>{
+  const c=cols.find(x=>x[0]===k);
+  return `<th data-col="${k}" class="${c[2]}" aria-label="${esc(c[1])}">${c[1]}${sortKey===k?`<span class="sortmark">${sortDir==='asc'?'▲':'▼'}</span>`:''}</th>`;
+ }).join('');
+ let html='',current='';
+ for(const r of rows){
+  if(grouped&&r.sector!==current){current=r.sector;html+=`<tr class="grouphead"><td colspan="${order.length}">${esc(current)}</td></tr>`}
+  html+=`<tr>${order.map(k=>{
+   const c=cols.find(x=>x[0]===k),v=k==='symbol'?esc(r.symbol):display(r,k);
+   return `<td class="${c[2]} ${k==='symbol'?'symbol':''}">${v}</td>`;
+  }).join('')}</tr>`;
+ }
+ $('body').innerHTML=html||'<tr><td class="empty">داده‌ای برای نمایش وجود ندارد.</td></tr>';
+ $('countAll').textContent=`قراردادها: ${fmt(rows.length)}`;
+ $('countCalls').textContent=`اختیار خرید: ${fmt(rows.filter(r=>r.typeKey==='C').length)}`;
+ $('countPuts').textContent=`اختیار فروش: ${fmt(rows.filter(r=>r.typeKey==='P').length)}`;
+ bindHeaders();
+}
+function saveOrder(){localStorage.setItem('ow_columns',JSON.stringify(order))}
+function moveColumn(from,to){
+ if(!from||!to||from==='symbol'||to==='symbol'||from===to)return;
+ const a=order.indexOf(from),b=order.indexOf(to);if(a<0||b<0)return;
+ order.splice(a,1);const target=order.indexOf(to);order.splice(target,0,from);
+ order=['symbol',...order.filter(k=>k!=='symbol')];saveOrder();render();
+}
+function bindHeaders(){
+ document.querySelectorAll('th[data-col]').forEach(th=>{
+  const key=th.dataset.col;
+  th.addEventListener('click',()=>{
+   if(window.__owSuppressClick){window.__owSuppressClick=false;return}
+   if(sortKey===key)sortDir=sortDir==='asc'?'desc':'asc';
+   else{sortKey=key;sortDir=key==='symbol'?'asc':'desc'}
+   localStorage.setItem('ow_sort',sortKey);localStorage.setItem('ow_sortdir',sortDir);render();
+  });
+  // Native drag is retained for mouse users; pointer long-press handles touch devices.
+  th.draggable=key!=='symbol';
+  th.addEventListener('dragstart',e=>{if(key==='symbol'){e.preventDefault();return}e.dataTransfer.setData('text/plain',key);th.classList.add('dragging')});
+  th.addEventListener('dragend',()=>th.classList.remove('dragging'));
+  th.addEventListener('dragover',e=>{e.preventDefault();th.classList.add('drop-target')});
+  th.addEventListener('dragleave',()=>th.classList.remove('drop-target'));
+  th.addEventListener('drop',e=>{e.preventDefault();th.classList.remove('drop-target');moveColumn(e.dataTransfer.getData('text/plain'),key)});
+  let timer=null,active=false,moved=false,startX=0,startY=0,fromKey=key,pointerId=null;
+  th.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   if(key==='symbol')return;
+   active=false;moved=false;startX=e.clientX;startY=e.clientY;fromKey=key;pointerId=e.pointerId;
+   timer=setTimeout(()=>{active=true;th.classList.add('dragging');window.__owSuppressClick=true;try{th.setPointerCapture(pointerId)}catch(err){}},420);
+  });
+  th.addEventListener('pointermove',e=>{
+   if(!timer&&!active)return;
+   if(!active){
+    if(Math.abs(e.clientX-startX)>9||Math.abs(e.clientY-startY)>9){clearTimeout(timer);timer=null}
+    return;
+   }
+   moved=true;
+   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('th[data-col]');
+   document.querySelectorAll('th.drop-target').forEach(x=>x.classList.remove('drop-target'));
+   if(target&&target.dataset.col!=='symbol')target.classList.add('drop-target');
+  });
+  const finish=e=>{
+   if(timer){clearTimeout(timer);timer=null}
+   if(active){
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('th[data-col]');
+    th.classList.remove('dragging');document.querySelectorAll('th.drop-target').forEach(x=>x.classList.remove('drop-target'));
+    if(target)moveColumn(fromKey,target.dataset.col);
+    window.__owSuppressClick=true;setTimeout(()=>window.__owSuppressClick=false,350);
+   }
+   active=false;
+  };
+  th.addEventListener('pointerup',finish);th.addEventListener('pointercancel',finish);
+  th.addEventListener('contextmenu',e=>{if(active)e.preventDefault()});
+ });
+}
+async function fetchJson(url){
+ const response=await fetch(url,{cache:'no-store',mode:'cors'});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+}
+function findSector(obj){
+ const wanted=['lSecVal','cSecVal','cgrValCotTitle','cgrValCot','sectorName','sectorTitle','industryName'];
+ let found='';
+ function walk(x,depth){
+  if(!x||typeof x!=='object'||depth>7||found)return;
+  if(Array.isArray(x)){for(const v of x)walk(v,depth+1);return}
+  for(const k of wanted){if(x[k]!==undefined&&x[k]!==null&&String(x[k]).trim()){found=String(x[k]).trim();return}}
+  for(const v of Object.values(x))if(v&&typeof v==='object')walk(v,depth+1);
+ }
+ walk(obj,0);return found;
+}
+async function mapLimit(items,limit,fn){
+ let i=0;const workers=Array.from({length:Math.min(limit,items.length)},async()=>{
+  while(i<items.length){const item=items[i++];await fn(item)}
+ });await Promise.all(workers);
+}
+async function refresh(){
+ if($('refreshBtn').disabled)return;
+ $('refreshBtn').disabled=true;$('status').textContent='در حال دریافت اطلاعات بورس و فرابورس…';
+ const started=Date.now(),states=[];
+ try{
+  const results=await Promise.all(URLS.map(async source=>{
+   const data=await fetchJson(source.url),arr=data.instrumentOptMarketWatch;
+   if(!Array.isArray(arr)||!arr.length)throw new Error(source.name+': پاسخ خالی یا نامعتبر');
+   const keys=Object.keys(arr[0]).sort();
+   return {source,arr,keys};
+  }));
+  const merged=[],seen=new Set();
+  for(const result of results)for(const row of result.arr){
+   const ids=[row.insCode_C,row.insCode_P].filter(Boolean).map(String);
+   if(ids.some(id=>seen.has(id)))continue;
+   ids.forEach(id=>seen.add(id));merged.push(row);
+  }
+  if(!merged.length)throw new Error('هیچ قرارداد معتبری از دو بازار دریافت نشد');
+  const schema=results.map(x=>x.keys.join(',')).join('||');
+  const schemaChanged=!!lastSchema&&schema!==lastSchema;
+  const nextSectors={...sectorMap},codes=[...new Set(merged.map(r=>String(r.uaInsCode||'')).filter(Boolean))];
+  let infoErrors=0,infoSuccess=0;
+  const missing=codes.filter(c=>!nextSectors[c]);
+  await mapLimit(missing,6,async code=>{
+   try{
+    const info=await fetchJson(INFO+encodeURIComponent(code));
+    const sector=findSector(info);
+    if(sector){nextSectors[code]=sector;infoSuccess++}else infoErrors++;
+   }catch(e){infoErrors++}
+  });
+  // Both market feeds succeeded: commit the new snapshot together.
+  records=merged;sectorMap=nextSectors;
+  try{localStorage.setItem('ow_sector',JSON.stringify(sectorMap));localStorage.setItem('ow_schema',schema);lastSchema=schema}catch(e){}
+  for(const r of results)states.push({name:'بازار '+r.source.name,url:r.source.url,status:'ok',detail:`HTTP 200؛ ${r.arr.length} رکورد پایه؛ ${r.keys.length} فیلد`,time:new Date().toLocaleString('fa-IR')});
+  states.push({name:'گروه صنعت دارایی پایه',url:INFO+'{uaInsCode}',status:infoErrors?'warn':'ok',detail:`${infoSuccess} گروه جدید دریافت شد؛ ${codes.length-missing.length} مورد از حافظه؛ ${infoErrors} مورد نامشخص`,time:new Date().toLocaleString('fa-IR')});
+  if(schemaChanged)states.push({name:'بررسی ساختار API',url:'',status:'warn',detail:'ساختار فیلدهای دریافتی نسبت به دریافت قبلی تغییر کرده است.',time:new Date().toLocaleString('fa-IR')});
+  apiStates=states;
+  $('lastUpdate').textContent='آخرین به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR');
+  $('status').textContent=`دریافت موفق؛ ${merged.length} ردیف پایه، ${getRows().length} قرارداد؛ ${Date.now()-started} ms${schemaChanged?'؛ تغییر ساختار API':''}`;
+  render();
+ }catch(e){
+  apiStates=states.concat([{name:'دریافت همزمان بورس و فرابورس',url:'',status:'bad',detail:String(e.message||e)+'؛ اطلاعات قبلی جایگزین نشد.',time:new Date().toLocaleString('fa-IR')}]);
+  $('status').textContent='خطا در دریافت؛ اطلاعات قبلی حفظ شد';
+ }finally{$('refreshBtn').disabled=false}
+}
+function showApi(){
+ $('apiContent').innerHTML=apiStates.length?apiStates.map(a=>`<div class="apirow"><div><b>${esc(a.name)}</b><div class="small muted">${esc(a.url)}</div><div class="small">${esc(a.detail)}</div><div class="small muted">آخرین بررسی: ${esc(a.time)}</div></div><b class="${a.status==='ok'?'ok':a.status==='warn'?'warn':'bad'}">${a.status==='ok'?'سالم':a.status==='warn'?'هشدار':'خطا'}</b></div>`).join(''):'<p class="muted">هنوز بررسی‌ای انجام نشده است. ابتدا اطلاعات را به‌روزرسانی کنید.</p>';
+ $('apiModal').classList.add('show');
+}
+$('refreshBtn').onclick=refresh;
+$('groupBtn').onclick=()=>{grouped=!grouped;$('groupBtn').textContent='گروه‌بندی: '+(grouped?'روشن':'خاموش');render()};
+$('apiBtn').onclick=showApi;$('closeApi').onclick=()=>$('apiModal').classList.remove('show');
+$('apiModal').onclick=e=>{if(e.target===$('apiModal'))$('apiModal').classList.remove('show')};
+try{sectorMap=JSON.parse(localStorage.getItem('ow_sector')||'{}')}catch(e){}
+try{lastSchema=localStorage.getItem('ow_schema')||''}catch(e){}
+refresh();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
